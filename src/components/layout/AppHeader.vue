@@ -14,43 +14,26 @@ const navItems = [
 const open = ref(false);
 const active = ref('about');
 const isVisible = ref(true);
-const lastScroll = ref(0);
 const theme = useThemeStore();
 
 const updateActive = () => {
-  const current = navItems
-    .map((item) => item.href.slice(1))
-    .findLast((id) => {
-      const el = document.getElementById(id);
-      return el ? el.getBoundingClientRect().top <= 120 : false;
-    });
-  if (current) active.value = current;
-};
+  for (let index = navItems.length - 1; index >= 0; index -= 1) {
+    const id = navItems[index].href.slice(1);
+    const el = document.getElementById(id);
 
-const updateHeaderVisibility = () => {
-  const currentScroll = window.scrollY;
-
-  if (currentScroll <= 80) {
-    isVisible.value = true;
-  } else if (currentScroll > lastScroll.value + 20) {
-    isVisible.value = false;
-  } else if (currentScroll < lastScroll.value - 20) {
-    isVisible.value = true;
+    if (el && el.getBoundingClientRect().top <= 120) {
+      active.value = id;
+      return;
+    }
   }
 
-  lastScroll.value = currentScroll;
+  active.value = 'about';
 };
 
 onMounted(() => {
   updateActive();
-  window.addEventListener('scroll', updateActive, { passive: true });
-  window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
 });
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', updateActive);
-  window.removeEventListener('scroll', updateHeaderVisibility);
-});
+</script>
 </script>
 
 <template>
