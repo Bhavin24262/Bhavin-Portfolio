@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { Plane, RotateCcw, Truck } from 'lucide-vue-next';
+import { Plane, PlaneTakeoff, RotateCcw, Truck } from 'lucide-vue-next';
 import Badge from '@/components/ui/Badge.vue';
 import SectionHeader from '@/components/ui/SectionHeader.vue';
 import { projects } from '@/data/portfolio';
 
-const icons = [Truck, RotateCcw, Plane];
+const icons = [Truck, PlaneTakeoff, Plane];
 </script>
 
 <template>

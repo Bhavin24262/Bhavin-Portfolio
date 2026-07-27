@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { RotateCcw, Trophy } from 'lucide-vue-next';
-import Button from '@/components/ui/Button.vue';
 
 type Gear = {
   id: number;
@@ -42,19 +40,18 @@ const toothStyle = (index: number, total: number) => ({
 </script>
 
 <template>
-  <div class="technical-card overflow-hidden">
-    <div class="grid gap-6 p-5 lg:grid-cols-[1fr_320px] lg:p-8">
-      <div class="relative min-h-[440px] rounded-lg border border-border bg-background/70 p-4">
+  <div class="technical-card overflow-hidden mx-auto max-w-6xl">
+    <div class="grid gap-6 p-5 lg:grid-cols-[1fr_320px] lg:p-8 lg:items-start">
+      <div class="relative mx-auto flex min-h-[360px] w-full max-w-[640px] items-center justify-center rounded-lg border border-border bg-background/70 p-4 sm:min-h-[440px]">
         <svg class="absolute inset-0 h-full w-full opacity-60" viewBox="0 0 800 460" aria-hidden="true">
           <path d="M90 230 H710" stroke="currentColor" stroke-width="1" stroke-dasharray="10 12" class="text-accent/50" />
           <path d="M90 230 C220 90 330 90 405 230 S600 370 710 230" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="900" stroke-dashoffset="900" class="animate-dash text-orange-400/60" />
         </svg>
-        <div class="relative grid min-h-[400px] place-items-center">
-          <div class="grid w-full max-w-2xl grid-cols-2 gap-8 sm:grid-cols-4">
+        <div class="relative grid w-full max-w-[520px] grid-cols-2 gap-6 place-items-center content-center justify-center">
             <button
               v-for="gear in gears"
               :key="gear.id"
-              class="group relative mx-auto grid h-32 w-32 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:h-36 sm:w-36"
+              class="group relative grid aspect-square h-28 w-28 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:h-32 sm:w-32 md:h-36 md:w-36"
               :aria-label="`Rotate gear ${gear.id}`"
               @click="rotateGear(gear.id)"
               @keydown.enter.prevent="rotateGear(gear.id)"
@@ -76,37 +73,8 @@ const toothStyle = (index: number, total: number) => ({
             </button>
           </div>
         </div>
-      </div>
 
-      <aside class="grid content-between gap-5">
-        <div class="rounded-lg border border-border bg-muted/50 p-5">
-          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">Power Transfer</p>
-          <h3 class="mt-3 font-display text-2xl font-bold">
-            {{ isSolved ? 'Drive train aligned' : 'Rotate gears to target angles' }}
-          </h3>
-          <p class="mt-3 text-sm leading-6 text-muted-foreground">
-            Tap a gear to rotate it by 90 degrees. Align every gear to the angle shown in the hub.
-          </p>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-lg border border-border bg-card p-4">
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Moves</p>
-            <p class="mt-2 font-display text-3xl font-bold">{{ moves }}</p>
-          </div>
-          <div class="rounded-lg border border-border bg-card p-4">
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Score</p>
-            <p class="mt-2 font-display text-3xl font-bold">{{ isSolved ? score : '--' }}</p>
-          </div>
-        </div>
-        <div v-if="isSolved" class="rounded-lg border border-emerald-400/40 bg-emerald-400/10 p-4 text-sm font-semibold text-emerald-500">
-          <Trophy class="mb-2 h-5 w-5" />
-          Puzzle solved. The mechanical train is ready for output torque.
-        </div>
-        <Button variant="secondary" @click="reset">
-          <RotateCcw class="h-4 w-4" />
-          Restart
-        </Button>
-      </aside>
+      <!-- Side panel removed to show only the gear puzzle -->
     </div>
   </div>
 </template>

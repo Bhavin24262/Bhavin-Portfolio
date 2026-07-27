@@ -10,7 +10,6 @@ import ProjectsSection from '@/components/sections/ProjectsSection.vue';
 import CredentialsSection from '@/components/sections/CredentialsSection.vue';
 import ResumeSection from '@/components/sections/ResumeSection.vue';
 import ContactSection from '@/components/sections/ContactSection.vue';
-import GearPuzzle from '@/components/game/GearPuzzle.vue';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,16 +44,6 @@ onMounted(() => {
   <TimelineSection />
   <ProjectsSection />
   <CredentialsSection />
-  <section id="game" class="section-shell" data-reveal>
-    <div class="mb-8">
-      <span class="section-eyebrow">Interactive Lab</span>
-      <h2 class="section-title">Gear Alignment Puzzle</h2>
-      <p class="section-copy">
-        Rotate each gear to align the drive train. The puzzle is lightweight, responsive, keyboard friendly, and built to echo mechanical power transfer.
-      </p>
-    </div>
-    <GearPuzzle />
-  </section>
   <ResumeSection />
   <ContactSection />
 </template>

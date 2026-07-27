@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Mail, MapPin, Phone, Send } from 'lucide-vue-next';
+import { ref } from 'vue';
 import Button from '@/components/ui/Button.vue';
 import SectionHeader from '@/components/ui/SectionHeader.vue';
 import { contactLinks } from '@/data/portfolio';
@@ -8,6 +9,15 @@ const iconMap = {
   Email: Mail,
   Phone,
   Location: MapPin,
+};
+
+const message = ref('');
+
+const sendMail = () => {
+  const body = message.value.trim();
+  if (!body) return;
+  const subject = encodeURIComponent('Message from portfolio website');
+  window.location.href = `mailto:bhavink1235@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`;
 };
 </script>
 
@@ -36,20 +46,14 @@ const iconMap = {
         </a>
       </div>
 
-      <form class="technical-card grid gap-4 p-6" action="mailto:bhavink1235@gmail.com" method="post" enctype="text/plain">
-        <div class="grid gap-4 sm:grid-cols-2">
-          <label class="grid gap-2 text-sm font-semibold">
-            Name
-            <input class="h-11 rounded-md border border-border bg-background px-3 font-normal outline-none transition focus:border-accent" name="name" autocomplete="name" />
-          </label>
-          <label class="grid gap-2 text-sm font-semibold">
-            Email
-            <input class="h-11 rounded-md border border-border bg-background px-3 font-normal outline-none transition focus:border-accent" name="email" type="email" autocomplete="email" />
-          </label>
-        </div>
+      <form class="technical-card grid gap-4 p-6" @submit.prevent="sendMail">
         <label class="grid gap-2 text-sm font-semibold">
           Message
-          <textarea class="min-h-36 rounded-md border border-border bg-background p-3 font-normal outline-none transition focus:border-accent" name="message"></textarea>
+          <textarea
+            v-model="message"
+            class="min-h-36 rounded-md border border-border bg-background p-3 font-normal outline-none transition focus:border-accent"
+            placeholder="Write your message here"
+          ></textarea>
         </label>
         <Button type="submit">
           <Send class="h-4 w-4" />

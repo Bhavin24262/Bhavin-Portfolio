@@ -8,12 +8,13 @@ const navItems = [
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Game', href: '#game' },
   { label: 'Contact', href: '#contact' },
 ];
 
 const open = ref(false);
 const active = ref('about');
+const isVisible = ref(true);
+const lastScroll = ref(0);
 const theme = useThemeStore();
 
 const updateActive = () => {
@@ -26,16 +27,37 @@ const updateActive = () => {
   if (current) active.value = current;
 };
 
+const updateHeaderVisibility = () => {
+  const currentScroll = window.scrollY;
+
+  if (currentScroll <= 80) {
+    isVisible.value = true;
+  } else if (currentScroll > lastScroll.value + 20) {
+    isVisible.value = false;
+  } else if (currentScroll < lastScroll.value - 20) {
+    isVisible.value = true;
+  }
+
+  lastScroll.value = currentScroll;
+};
+
 onMounted(() => {
   updateActive();
   window.addEventListener('scroll', updateActive, { passive: true });
+  window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
 });
 
-onUnmounted(() => window.removeEventListener('scroll', updateActive));
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateActive);
+  window.removeEventListener('scroll', updateHeaderVisibility);
+});
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+  <header
+    class="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl transition-transform duration-300"
+    :class="{ '-translate-y-full': !isVisible }"
+  >
     <div class="container flex h-16 items-center justify-between">
       <a href="#hero" class="font-display text-lg font-bold tracking-normal">Bhavin</a>
       <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">

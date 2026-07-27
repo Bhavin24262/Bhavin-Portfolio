@@ -2,7 +2,7 @@ import type { ContactLink, Project, SkillGroup, TimelineItem } from '@/types/por
 
 export const profile = {
   name: 'Bhavin',
-  designation: 'Mechanical Engineer | MEP Engineer',
+  designation: 'Mechanical Engineer',
   intro:
     'MEP Engineer at Larsen and Toubro (ECC) with hands-on exposure to HVAC works, fire fighting works, site planning, billing, procurement, testing, commissioning, CAD modeling, and technical project execution.',
   objective:
@@ -64,7 +64,7 @@ export const education: TimelineItem[] = [
   {
     title: 'B. Tech (IT)',
     organization: 'Goel Institute of Technology and Management, Lucknow | AKTU',
-    period: 'Pursuing | 2025',
+    period: 'Pursuing | 2026',
   },
   {
     title: 'Cybersecurity - Red Team',

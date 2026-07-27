@@ -28,7 +28,12 @@ const classes = computed(() => [
 </script>
 
 <template>
-  <a v-if="href" :href="href" :download="download" :class="classes">
+  <a
+    v-if="href"
+    :href="href"
+    :download="download ? '' : undefined"
+    :class="classes"
+  >
     <slot />
   </a>
   <button v-else :type="type" :class="classes">
