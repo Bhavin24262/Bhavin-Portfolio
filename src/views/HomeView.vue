@@ -36,7 +36,6 @@ onMounted(() => {
   return () => ctx.revert();
 });
 </script>
-
 <template>
   <HeroSection />
   <AboutSection />
