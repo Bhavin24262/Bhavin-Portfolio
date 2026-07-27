@@ -20,7 +20,7 @@ onMounted(() => {
 
 <template>
   <LoadingScreen v-if="loading" />
-  <div class="min-h-screen overflow-x-hidden">
+  <div class="min-h-screen">
     <AppHeader />
     <main>
       <RouterView />

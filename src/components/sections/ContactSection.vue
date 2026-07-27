@@ -1,17 +1,5 @@
 <script setup lang="ts">
-import {
-  Facebook,
-  Instagram,
-  Link,
-  Linkedin,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Send,
-  Twitter,
-  Youtube,
-} from 'lucide-vue-next';
+import { Link, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-vue-next';
 import { ref } from 'vue';
 import Button from '@/components/ui/Button.vue';
 import SectionHeader from '@/components/ui/SectionHeader.vue';
@@ -26,14 +14,16 @@ const iconMap = {
 const message = ref('');
 
 const socialLinks = [
-  { label: 'Instagram', href: 'https://www.instagram.com/bhavin_24262/', icon: Instagram },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bhavin24262', icon: Linkedin },
-  { label: 'Threads', href: 'https://www.threads.net/@bhavin_24262', icon: MessageCircle },
-  { label: 'Facebook', href: 'https://www.facebook.com/bhavin.kumar.24262', icon: Facebook },
-  { label: 'Twitter', href: 'https://mobile.twitter.com/bhavin24262', icon: Twitter },
-  { label: 'YouTube', href: 'https://www.youtube.com/c/MusicalWorldofBhavin9122124262?sub_confirmation=1', icon: Youtube },
-  { label: 'Telegram', href: 'https://t.me/bhavin_24262', icon: MessageCircle },
-  { label: 'Linktree', href: 'https://linktr.ee/bhavin_24262', icon: Link },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/bhavin24262',
+    icon: Linkedin,
+  },
+  {
+    label: 'Linktree',
+    href: 'https://linktr.ee/bhavin_24262',
+    icon: Link,
+  },
 ];
 
 const sendMail = () => {
@@ -49,7 +39,7 @@ const sendMail = () => {
     <SectionHeader
       eyebrow="Contact"
       title="Connect for engineering, MEP, and project execution opportunities."
-      copy="Contact details are taken directly from the resume. LinkedIn and GitHub are not shown because they were not present in the uploaded PDF."
+      copy="Contact details are taken directly from the resume."
     />
     <div class="grid gap-6 lg:grid-cols-[0.88fr_1.12fr]">
       <div class="grid gap-4">

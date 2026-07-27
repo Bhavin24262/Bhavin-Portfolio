@@ -23,7 +23,6 @@ onUnmounted(() => window.removeEventListener('scroll', update));
 </script>
 
 <template>
-  <div class="fixed left-0 top-0 z-50 h-1 bg-accent transition-all" :style="{ width: `${progress}%` }"></div>
   <button
     v-show="visible"
     aria-label="Scroll to top"

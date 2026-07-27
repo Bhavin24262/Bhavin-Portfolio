@@ -16,6 +16,8 @@ const active = ref('about');
 const isVisible = ref(true);
 const theme = useThemeStore();
 
+let lastScrollY = 0;
+
 const updateActive = () => {
   for (let index = navItems.length - 1; index >= 0; index -= 1) {
     const id = navItems[index].href.slice(1);
@@ -30,16 +32,40 @@ const updateActive = () => {
   active.value = 'about';
 };
 
-onMounted(() => {
+const handleScroll = () => {
+  const currentScrollY = Math.max(0, window.scrollY);
+
   updateActive();
+
+  // Scroll down threshold to hide, scroll up to show
+  if (currentScrollY <= 20) {
+    isVisible.value = true;
+  } else if (currentScrollY > lastScrollY + 5 && currentScrollY > 80) {
+    if (!open.value) {
+      isVisible.value = false;
+    }
+  } else if (currentScrollY < lastScrollY - 5) {
+    isVisible.value = true;
+  }
+
+  lastScrollY = currentScrollY;
+};
+
+onMounted(() => {
+  lastScrollY = Math.max(0, window.scrollY);
+  updateActive();
+  window.addEventListener('scroll', handleScroll, { passive: true });
 });
-</script>
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll);
+});
 </script>
 
 <template>
   <header
-    class="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl transition-transform duration-300"
-    :class="{ '-translate-y-full': !isVisible }"
+    class="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl transition-transform duration-300 ease-in-out"
+    :class="{ '-translate-y-full': !isVisible, 'translate-y-0': isVisible }"
   >
     <div class="container flex h-16 items-center justify-between">
       <a href="#hero" class="font-display text-lg font-bold tracking-normal">Bhavin</a>
