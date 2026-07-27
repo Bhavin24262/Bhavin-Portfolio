@@ -75,7 +75,7 @@ export const education: TimelineItem[] = [
     title: 'Diploma in Mechanical Engineering (Production)',
     organization: 'Goel Institute of Technology and Management, Lucknow | BTEUP',
     period: '2022',
-    detail: '67.22%',
+    detail: '67.22',
   },
   {
     title: 'AutoCAD & SolidWorks',
@@ -86,7 +86,7 @@ export const education: TimelineItem[] = [
     title: 'SSE (10th)',
     organization: 'Little Flower Sr. Sec. School, Harraiya | CBSE',
     period: '2019',
-    detail: '59.00%',
+    detail: '59.00',
   },
 ];
 
